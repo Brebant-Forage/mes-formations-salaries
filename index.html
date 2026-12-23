@@ -347,8 +347,17 @@ $('form-acces').onsubmit = async e => {
     );
     $('code-acces').value = '';
   } catch (err) {
-    $('erreur-acces').textContent =
-      'Connexion impossible. Vérifiez votre code.';
+    const code = typeof err?.code === 'string' ? err.code : 'erreur-inconnue';
+    const messages = {
+      'auth/invalid-credential': 'Identifiants refusés par Firebase.',
+      'auth/wrong-password': 'Code refusé par Firebase.',
+      'auth/network-request-failed': 'Connexion réseau impossible.',
+      'auth/too-many-requests': 'Trop de tentatives. Réessayez plus tard.',
+      'auth/unauthorized-domain': 'Domaine non autorisé dans Firebase.',
+      'auth/invalid-api-key': 'Configuration Firebase incorrecte.',
+      'auth/operation-not-allowed': 'Mode de connexion non activé.'
+    };
+    $('erreur-acces').textContent = (messages[code] || 'Connexion impossible.') + ' (' + code + ')';
   } finally {
     $('bouton-acces').disabled = false;
   }
