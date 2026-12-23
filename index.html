@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#173b65" name="theme-color"/><link href="manifest.webmanifest" rel="manifest"/><title>Mes Formations Salariés</title><style>body{font-family:system-ui,sans-serif;background:#f2f5fa;color:#14253a;margin:0}main{max-width:680px;margin:auto;padding:20px}h1{font-size:1.6rem}.card{background:white;border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #1232}label{display:block;margin:10px 0 5px}input,button{font:inherit;padding:11px;border-radius:9px}input{box-sizing:border-box;width:100%;border:1px solid #a9b5c4}button{background:#173b65;color:white;border:0;cursor:pointer;margin-top:10px}.secondary{background:#e5ebf4;color:#173b65;margin-right:8px}.danger{background:#a52727}.muted{color:#536579;font-size:.9rem}.item{border-bottom:1px solid #ddd;padding:12px 0}.item:last-child{border:0}.late{color:#a52727}.soon{color:#a36600}input[type="date"]{width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;-webkit-appearance:none;appearance:none;}.notify-row{display:flex;align-items:center;justify-content:space-between;gap:16px}.notify-switch{position:relative;width:56px;height:32px;flex:none;border-radius:20px;background:#9ca3af;padding:0;margin:0;transition:background .22s}.notify-switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;background:white;border-radius:50%;box-shadow:0 1px 4px #0003;transition:transform .22s}.notify-switch[aria-checked="true"]{background:#34c759}.notify-switch[aria-checked="true"]::after{transform:translateX(24px)}.notify-switch:disabled{opacity:.65;cursor:wait}.notify-switch:focus-visible{outline:3px solid #173b65;outline-offset:3px}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal-grid button{margin:0;padding:8px 0;background:#e5ebf4;color:#173b65;min-width:0}.cal-grid button.event{background:#c9f2d5;color:#14532d;font-weight:bold}.cal-grid button.selected{outline:2px solid #173b65;outline-offset:-2px}.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.cal-nav button{margin:0}dialog{box-sizing:border-box;width:90%;max-width:400px;border:0;border-radius:15px;padding:20px}input[type=time]{min-width:0}.fleet-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fleet-stat{background:#f2f5fa;border-radius:9px;padding:12px;text-align:center}.fleet-stat strong{display:block;font-size:1.5rem}.fleet-stat small{color:#536579}.fleet-filter{font:inherit;width:100%;padding:11px;border:1px solid #a9b5c4;border-radius:9px;background:white;color:#14253a}.fleet-ok{color:#16803d}.fleet-row p{margin:5px 0}.cal-jump{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.cal-jump>div{flex:1;min-width:95px}.cal-jump select{font:inherit;width:100%;padding:11px;border:1px solid #a9b5c4;border-radius:9px;background:white;color:#14253a;box-sizing:border-box}.cal-jump button{margin:0}.cal-jump label{font-size:.9rem} .renew-button{background:#16803d;margin-right:8px}.vehicle-link{background:transparent;color:#173b65;padding:0;margin:0;text-align:left;text-decoration:underline;font-weight:700}
+[hidden]{display:none!important}main{padding-bottom:calc(100px + env(safe-area-inset-bottom));padding-top:max(20px,env(safe-area-inset-top))}.app-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:1px solid #d6deea;box-shadow:0 -3px 14px #1231;padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}.app-nav button{flex:1;max-width:170px;min-width:0;margin:0;padding:9px 2px;background:transparent;color:#536579;font-size:clamp(.68rem,2.8vw,.88rem);display:flex;flex-direction:column;align-items:center;gap:4px}.app-nav button[aria-current="page"]{background:#e5ebf4;color:#173b65;font-weight:700}.app-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.app-nav button:focus-visible{outline:2px solid #173b65}.page-panel h2{margin-top:0}.notify-card{padding:12px 16px}.notify-card h2{font-size:1rem;margin:0 0 8px}.notify-card p:empty{display:none}.add-toggle{width:100%;margin:0 0 8px}.page-panel{min-width:0}
+.category-menu{display:grid;gap:8px;margin:16px 0}.category-menu button{display:flex;justify-content:space-between;align-items:center;background:#e5ebf4;color:#173b65;text-align:left;margin:0}.category-menu button[aria-pressed="true"]{background:#173b65;color:white}.category-menu button span:last-child{font-weight:700}.category-label{color:#536579;font-size:.85rem}.due-tabs{display:flex;gap:8px;margin:12px 0}.due-tabs button{flex:1;margin:0;background:#e5ebf4;color:#173b65}.due-tabs button[aria-pressed="true"]{background:#173b65;color:white}.next-control{color:#dc2626}.next-control h2{font-size:1rem;letter-spacing:.025em;margin:0 0 12px}.next-control p{margin:7px 0;overflow-wrap:anywhere}.next-control .next-name{font-size:1.3rem;font-weight:750}.next-control .next-date{font-size:1.65rem;font-weight:800}.next-control .next-status{padding-top:10px}.next-control .next-days{font-weight:700}.vehicle-photo{width:76px;height:76px;object-fit:cover;border-radius:8px;flex:none}.vehicle-with-photo{display:flex;align-items:center;gap:12px;text-align:left}</style><style>.ct-overdue-alert{background:#b91c1c!important;color:white!important;border-color:#b91c1c!important;padding:14px!important;border-radius:12px}.ct-overdue-alert *{color:white!important}</style></head><body><main><h1>🎓 Mes Formations Salariés</h1><p class="muted">Données partagées · sauvegarde automatique sur Firebase · synchronisation en temps réel sur tous vos appareils</p><p class="muted" id="connection" role="status">Connexion à Firebase en cours…</p><section class="card notify-card"><h2>Notifications</h2><p class="muted" style="display:none;">Rappels automatiques via Firebase.</p><div class="notify-row"><span id="notify-label">Notifications désactivées</span><button aria-checked="false" aria-label="Notifications sur cet appareil" class="notify-switch" disabled="" id="notify" role="switch" type="button"></button></div><p class="muted" id="status" role="status"></p><p class="muted" id="alert-status"></p></section><div class="page-panel" id="page-echeances"><section aria-labelledby="next-heading" class="card next-control" hidden="" id="next-control"><h2 id="next-heading">⚠ PROCHAINE FORMATION</h2><div aria-live="polite" id="next-content"></div></section><button aria-controls="add-card" aria-expanded="false" class="add-toggle" id="add-toggle" type="button">+ Ajouter une échéance</button><section class="card" hidden="" id="add-card"><h2>Ajouter une échéance</h2><form id="form"><label for="name">Nom et prénom du salarié</label><input id="name" maxlength="120" placeholder="Ex. Salarié 1" required=""/><label for="category">Intitulé de la formation</label><input id="category" maxlength="120" placeholder="Ex. SST, CACES, AIPR" required=""/><label for="date">Date limite de formation</label><input id="date" required="" type="date"/><button id="save" type="submit">Enregistrer</button><button class="secondary" hidden="" id="cancel" type="button">Annuler la modification</button></form></section><section class="card"><h2>Mes échéances (<span id="count">0</span>)</h2><div aria-label="Période des échéances" class="due-tabs" role="group"><button aria-pressed="true" id="due-year" type="button">Cette année</button><button aria-pressed="false" id="due-all" type="button">Toutes mes échéances</button></div><div hidden="" id="due-filter-wrap"><label for="due-filter-year">Filtrer par année</label><select class="fleet-filter" id="due-filter-year"><option value="all">Toutes les années</option></select></div><p class="muted" id="due-period"></p><div id="list"></div></section></div><div class="page-panel" hidden="" id="page-rappels"><section class="card"><h2>Mes rappels (<span id="reminder-count">0</span>)</h2><p class="muted">Formations à renouveler dans les six prochains mois ou en retard.</p><div id="reminder-list"></div></section></div><div class="page-panel" hidden="" id="page-vehicules"><section class="card"><h2>Toutes les formations (<span id="fleet-count">0</span>)</h2><div class="fleet-stats"><div class="fleet-stat"><strong id="fleet-total">0</strong><small>Total formations</small></div><div class="fleet-stat"><strong class="fleet-ok" id="fleet-rdv">0</strong><small>RDV pris</small></div><div class="fleet-stat"><strong class="soon" id="fleet-todo">0</strong><small>RDV à prendre</small></div><div class="fleet-stat"><strong class="late" id="fleet-late">0</strong><small>En retard</small></div></div><p class="muted">Les salariés en retard peuvent aussi figurer dans les catégories de rendez-vous.</p><div aria-label="Catégories de salariés" class="category-menu" id="category-menu"></div><h3 id="category-title">Toutes les formations</h3><label for="fleet-search">Rechercher un salarié</label><input id="fleet-search" placeholder="Nom du salarié" type="search"/><label for="fleet-filter">Filtrer</label><select class="fleet-filter" id="fleet-filter"><option value="all">Toutes les formations</option><option value="rdv">Rendez-vous pris</option><option value="todo">Rendez-vous à prendre</option><option value="late">En retard</option></select><div id="fleet-list"></div></section></div><div class="page-panel" hidden="" id="page-calendrier"><section class="card"><h2>Calendrier des rendez-vous</h2><div class="cal-nav"><button aria-label="Mois précédent" id="cal-prev" type="button">‹</button><strong aria-live="polite" id="cal-month"></strong><button aria-label="Mois suivant" id="cal-next" type="button">›</button></div><div class="cal-jump"><div><label for="cal-select-month">Mois</label><select id="cal-select-month"></select></div><div><label for="cal-select-year">Année</label><input id="cal-select-year" inputmode="numeric" max="9999" min="1000" step="1" type="number"/></div><button class="secondary" id="cal-today" type="button">Aujourd’hui</button></div><div class="cal-grid" id="cal-grid" style="margin-top:12px"></div><p class="muted">Vert : rendez-vous confirmé</p><div id="cal-events"></div></section></div><section class="card" style="display:none;"><h2>Sauvegarde</h2><p class="muted">Les échéances sont synchronisées avec Firebase. Vous pouvez aussi exporter une sauvegarde JSON.</p><button class="secondary" id="export">Exporter en JSON</button><label for="import">Importer une sauvegarde JSON</label><input accept="application/json,.json" id="import" type="file"/></section><dialog id="renew-dialog" style="width:85%;max-width:380px;border:0;border-radius:16px;padding:24px"><h2>Formation réalisée</h2><p id="renew-name"></p><p class="muted" id="renew-old"></p><form id="renew-form"><label for="renew-date">Nouvelle échéance</label><input id="renew-date" required="" type="date"/><button id="renew-save" type="submit">Enregistrer la nouvelle échéance</button><button class="secondary" id="renew-cancel" type="button">Annuler</button><p class="late" id="renew-error" role="status"></p></form></dialog></main><nav aria-label="Navigation principale" class="app-nav"><button aria-controls="page-echeances" aria-current="page" data-page="echeances" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Échéances</span></button><button aria-controls="page-calendrier" data-page="calendrier" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg><span>Calendrier</span></button><button aria-controls="page-rappels" data-page="rappels" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"></path></svg><span>Rappels</span></button><button aria-controls="page-vehicules" data-page="vehicules" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 11 2-6h10l2 6M3 17v-4l2-2h14l2 2v4H3zm2 0v3m14-3v3M7 14h1m8 0h1"></path></svg><span>Salariés</span></button></nav><dialog id="rdv-dialog"><form id="rdv-form"><h2>Rendez-vous</h2><p id="rdv-name"></p><label for="rdv-date">Date du rendez-vous</label><input id="rdv-date" required="" type="date"/><label for="rdv-time">Heure du rendez-vous</label><input id="rdv-time" required="" type="time"/><button type="submit">Enregistrer</button><button class="secondary" id="rdv-cancel" type="button">Annuler</button></form></dialog><script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, getDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getMessaging, getToken, deleteToken, onMessage, isSupported } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js';
+const VAPID_KEY = 'BPAPaRfERtcmgqt9twO4g4gAfMdKyzvAPBSzuT1v4B-hedbG9qPHG923sIxARcY_ITasOfaDJj5sE2B5sgdFGZQ';
+const $ = id => document.getElementById(id);
+const pageButtons = [...document.querySelectorAll('.app-nav button')];
+function showPage(page){
+  for(const b of pageButtons){const active=b.dataset.page===page; $('page-'+b.dataset.page).hidden=!active; if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+  window.scrollTo(0,0);
+}
+for(const b of pageButtons)b.addEventListener('click',()=>showPage(b.dataset.page));
+function showAdd(open){$('add-card').hidden=!open;$('add-toggle').setAttribute('aria-expanded',String(open));$('add-toggle').textContent=open?'− Masquer le formulaire':'+ Ajouter une échéance';}
+$('add-toggle').onclick=()=>showAdd($('add-card').hidden);
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const EMAIL_COLLECTIF = 'contact@brebant-forage.fr';
+const UID_COLLECTIF = 'qMwMoKB9x8gn7k3lAmW1OpzklPI3';
+const db = getFirestore(app);
+const col = collection(db, 'formations_salaries');
+let records = [], editing = null, ready = false;
+$('save').disabled = true;
+$('import').disabled = true;
+function message(s) { $('connection').textContent = s; }
+function monthBefore(s,n){const [y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1-n,1));t.setUTCDate(Math.min(d,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate()));return t.toISOString().slice(0,10);}
+function shiftDays(s,n){return new Date(Date.parse(s)+n*86400000).toISOString().slice(0,10);}
+function dayDiff(s) { if(!validDate(s||''))return Infinity; const [y,m,d]=s.split('-').map(Number); const now=new Date(); return Math.round((Date.UTC(y,m-1,d)-Date.UTC(...new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now).split('-').map((v,i)=>Number(v)-(i===1?1:0))))/86400000); }
+function format(s) { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }
+function validDate(s) { if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false; const [y,m,d]=s.split('-').map(Number); const t=new Date(Date.UTC(y,m-1,d)); return t.getUTCFullYear()===y && t.getUTCMonth()===m-1 && t.getUTCDate()===d; }
+function reset() { editing=null; $('form').reset(); $('save').textContent='Enregistrer'; $('cancel').hidden=true; showAdd(false); }
+let calMonth = new Date(); calMonth.setDate(1);
+let calSelected = '';
+const dateKey = (y,m,d) => `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const validTime = t => typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+function renderCalendar(){
+ const y=calMonth.getFullYear(), m=calMonth.getMonth(), grid=$('cal-grid');
+ $('cal-select-month').value=String(m); $('cal-select-year').value=String(y); $('cal-month').textContent=calMonth.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}); grid.replaceChildren();
+ const events=[...records].filter(r=>r.rdvPris===true && typeof r.rdvDate==='string' && validDate(r.rdvDate) && validTime(r.rdvTime)).sort((a,b)=>(a.rdvDate+a.rdvTime).localeCompare(b.rdvDate+b.rdvTime));
+ for(const day of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']){const el=document.createElement('small');el.textContent=day;grid.append(el);}
+ for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++)grid.append(document.createElement('span'));
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const key=dateKey(y,m,d), b=document.createElement('button');b.type='button';b.textContent=d;b.classList.toggle('event',events.some(r=>r.rdvDate===key));b.classList.toggle('selected',calSelected===key);b.onclick=()=>{calSelected=calSelected===key?'':key;renderCalendar();};grid.append(b);}
+ const list=$('cal-events');list.replaceChildren();
+ const visible=events.filter(r=>calSelected?r.rdvDate===calSelected:r.rdvDate.startsWith(dateKey(y,m,1).slice(0,7)));
+ for(const r of visible){const p=document.createElement('p');p.className='item';p.textContent=format(r.rdvDate)+' à '+r.rdvTime+' — '+((r.name||'Salarié'))+' — '+categoryOf(r);list.append(p);}
+ if(!visible.length)list.textContent='Aucun rendez-vous pour cette période.';
+}
+for(let m=0;m<12;m++){const option=document.createElement('option');option.value=String(m);option.textContent=new Date(2026,m,1).toLocaleDateString('fr-FR',{month:'long'});$('cal-select-month').append(option);}
+function jumpCalendar(){const y=Number($('cal-select-year').value),m=Number($('cal-select-month').value);if(!Number.isInteger(y)||y<1000||y>9999){$('cal-select-year').reportValidity();return;}calMonth=new Date(y,m,1);calSelected='';renderCalendar();}
+$('cal-select-month').onchange=jumpCalendar;
+$('cal-select-year').onchange=jumpCalendar;
+$('cal-select-year').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jumpCalendar();}});
+$('cal-today').onclick=()=>{calMonth=new Date();calMonth.setDate(1);calSelected='';renderCalendar();};
+for(const [id,delta] of [['cal-prev',-1],['cal-next',1]])$(id).onclick=()=>{const next=new Date(calMonth.getFullYear(),calMonth.getMonth()+delta,1);if(next.getFullYear()<1000||next.getFullYear()>9999)return;calMonth=next;calSelected='';renderCalendar();};
+function askAppointment(r){
+ const dialog=$('rdv-dialog');$('rdv-name').textContent=(r.name||'Salarié');$('rdv-date').value=r.rdvDate||'';$('rdv-time').value=r.rdvTime||'';
+ return new Promise(resolve=>{let result=null;dialog.onclose=()=>resolve(result);$('rdv-cancel').onclick=()=>dialog.close();$('rdv-form').onsubmit=e=>{e.preventDefault();const rdvDate=$('rdv-date').value,rdvTime=$('rdv-time').value;if(!validDate(rdvDate)||!validTime(rdvTime))return;result={rdvDate,rdvTime};dialog.close();};dialog.showModal();});
+}
+function renewVehicle(r){
+ const dialog=$('renew-dialog'); if(dialog.open)return;
+ $('renew-name').textContent=(r.name||'Salarié');
+ $('renew-old').textContent='Ancienne échéance : '+format(r.date);
+ $('renew-date').value=''; $('renew-error').textContent='';
+ $('renew-cancel').onclick=()=>dialog.close();
+ $('renew-form').onsubmit=async e=>{
+  e.preventDefault(); const date=$('renew-date').value;
+  if(!validDate(date)||date<=r.date||dayDiff(date)<=0){$('renew-error').textContent='Choisissez une nouvelle échéance future, après l’ancienne.';return;}
+  $('renew-save').disabled=true; $('renew-cancel').disabled=true;
+  try{
+   await runTransaction(db,async tx=>{
+    const ref=doc(col,r.id), snap=await tx.get(ref);
+    if(!snap.exists()||snap.data().date!==r.date)throw Error('Le salarié a changé. Fermez puis réessayez.');
+    tx.update(ref,{date,rdvPris:false,rdvDate:'',rdvTime:''});
+   });
+   if(editing===r.id)reset(); dialog.close();
+  }catch(err){$('renew-error').textContent='Enregistrement impossible : '+err.message;}
+  finally{$('renew-save').disabled=false;$('renew-cancel').disabled=false;}
+ }; dialog.showModal();
+}
+function renewalButton(r){const b=document.createElement('button');b.type='button';b.className='renew-button';b.textContent='Formation réalisée';b.onclick=()=>renewVehicle(r);return b;}
+function vehiclePhoto(r){return null;}
+function vehicleTitle(r,fallback){const b=document.createElement('button');b.type='button';b.className='vehicle-link';b.textContent=(r.name||fallback)+' — '+categoryOf(r);b.onclick=()=>renewVehicle(r);const img=vehiclePhoto(r);if(img){b.classList.add('vehicle-with-photo');b.prepend(img);}return b;}
+const categoryOf = r => r.category || "Non renseignée";
+let fleetCategory = 'all';
+function editVehicle(r){editing=r.id;$('name').value=r.name;$('date').value=r.date;$('category').value=categoryOf(r);$('save').textContent='Mettre à jour';$('cancel').hidden=false;showPage('echeances');showAdd(true);window.scrollTo({top:0,behavior:'smooth'});}
+function renderFleet(){
+ const all=records.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name,'fr'));
+ $('fleet-total').textContent=all.length;
+ $('fleet-rdv').textContent=all.filter(r=>r.rdvPris===true).length;
+ $('fleet-todo').textContent=all.filter(r=>r.rdvPris!==true).length;
+ $('fleet-late').textContent=all.filter(r=>dayDiff(r.date)<0).length;
+ const normalize=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const query=normalize($('fleet-search').value.trim()), filter=$('fleet-filter').value;
+ const menu=$('category-menu');menu.replaceChildren();if(fleetCategory!=='all'&&!all.some(r=>categoryOf(r)===fleetCategory))fleetCategory='all';
+ for(const category of ['all',...new Set(all.map(categoryOf))]){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(fleetCategory===category));const label=document.createElement('span');label.textContent=category==='all'?'Toutes les formations':category;const count=document.createElement('span');count.textContent=category==='all'?all.length:all.filter(r=>categoryOf(r)===category).length;b.append(label,count);b.onclick=()=>{fleetCategory=category;renderFleet();};menu.append(b);}
+ $('category-title').textContent=fleetCategory==='all'?'Toutes les formations':fleetCategory;
+ const visible=all.filter(r=>(fleetCategory==='all'||categoryOf(r)===fleetCategory)&&normalize((r.name||'Salarié')).includes(query)&&(filter==='all'||(filter==='rdv'&&r.rdvPris===true)||(filter==='todo'&&r.rdvPris!==true)||(filter==='late'&&dayDiff(r.date)<0)));
+ $('fleet-count').textContent=all.length;
+ const list=$('fleet-list');list.replaceChildren();
+ if(!visible.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucun salarié correspondant.';list.append(p);}
+ for(const r of visible){
+  const row=document.createElement('div');row.className='item fleet-row';
+  const title=vehicleTitle(r,'Salarié');
+  const days=dayDiff(r.date), due=document.createElement('p');due.className=days<0?'late':days<=30?'soon':'muted';due.textContent='Échéance : '+format(r.date)+(days<0?' — En retard de '+(-days)+' j':days===0?' — Aujourd’hui':' — Dans '+days+' j');
+  const rdv=document.createElement('p');rdv.className=r.rdvPris===true?'fleet-ok':'soon';rdv.textContent=r.rdvPris===true?(r.rdvDate&&validDate(r.rdvDate)&&validTime(r.rdvTime)?'RDV le '+format(r.rdvDate)+' à '+r.rdvTime:'RDV pris — date et heure à renseigner'):'Rendez-vous à prendre';
+  const category=document.createElement('p');category.className='category-label';category.textContent=categoryOf(r);const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Modifier / classer';edit.onclick=()=>editVehicle(r);row.append(title,category,due,rdv,renewalButton(r),edit);list.append(row);
+ }
+}
+$('fleet-search').addEventListener('input',renderFleet);
+$('fleet-filter').addEventListener('change',renderFleet);
+let dueView="all", dueFilterYear="all";
+$("due-filter-year").onchange=()=>{dueFilterYear=$("due-filter-year").value;render();};
+function selectDueView(view){dueView=view;render();}
+$("due-year").onclick=()=>selectDueView("year");
+$("due-all").onclick=()=>selectDueView("all");
+function renderNextControl(){
+ const panel=$('next-control'), content=$('next-content');
+ panel.hidden=!ready;
+ content.replaceChildren();
+ if(!ready)return;
+ const next=records.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id))[0];
+ const add=(text,cls)=>{const p=document.createElement('p');p.className=cls;p.textContent=text;content.append(p);};
+ if(!next){add('Aucun formation enregistré.','next-status');return;}
+ const days=dayDiff(next.date);
+ add(next.name||'Salarié','next-name');const photo=vehiclePhoto(next);if(photo){content.lastElementChild.classList.add('vehicle-with-photo');content.lastElementChild.prepend(photo);}
+ add('Formation : '+categoryOf(next),'next-category');
+ add(next.date.split('-').reverse().join('/'),'next-date');
+ add(days<0?'En retard de '+(-days)+' jour(s)':days===0?'À effectuer aujourd’hui':'Dans '+days+' jour(s) — J-'+days,'next-days');
+ add(next.rdvPris===true?(validDate(next.rdvDate||'')&&validTime(next.rdvTime)?'Rendez-vous pris : '+format(next.rdvDate)+' à '+next.rdvTime:'Rendez-vous pris — date et heure à renseigner'):'Rendez-vous non pris','next-status');
+}
+function render() {
+ renderNextControl();
+ renderFleet();
+ renderCalendar();
+ renderReminders();
+ const year=new Date().getFullYear();
+ const years=[...new Set(records.map(r=>r.date.slice(0,4)))].sort();
+ const yearSelect=$('due-filter-year');
+ if(dueFilterYear!=='all'&&!years.includes(dueFilterYear))dueFilterYear='all';
+ yearSelect.replaceChildren(new Option('Toutes les années','all'),...years.map(y=>new Option(y,y)));
+ yearSelect.value=dueFilterYear;
+ $('due-filter-wrap').hidden=dueView!=='all';
+ const selectedYear=dueView==='year'?String(year):dueFilterYear;
+ const visibleDue=records.filter(r=>selectedYear==='all'||r.date.slice(0,4)===selectedYear);
+ $('due-year').setAttribute('aria-pressed',String(dueView==='year'));
+ $('due-all').setAttribute('aria-pressed',String(dueView==='all'));
+ $('due-period').textContent=selectedYear==='all'?'Toutes années':'Année '+selectedYear;
+ const list=$('list'); list.replaceChildren(); $('count').textContent=visibleDue.length;
+ if(!visibleDue.length){ const p=document.createElement('p');p.textContent='Aucune échéance pour cette période.';list.append(p); }
+ visibleDue.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach((r,i)=>{
+  const div=document.createElement('div');div.className='item';
+  const title=vehicleTitle(r,'Salarié '+(i+1));
+  const info=document.createElement('p');const days=dayDiff(r.date);info.className=days<0?'late':days<=30?'soon':'muted';
+  info.textContent=format(r.date)+' · '+(days<0?'En retard de '+(-days)+' jour(s)':days===0?'Aujourd’hui':'Dans '+days+' jour(s)');
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Modifier';edit.onclick=()=>editVehicle(r);
+  const del=document.createElement('button');del.className='danger';del.textContent='Supprimer';del.onclick=async()=>{if(!confirm('Supprimer cette échéance pour tous les appareils ?'))return;try{await deleteDoc(doc(col,r.id));}catch(e){alert('Suppression impossible : '+e.message);}};
+  const rdv = document.createElement('label');
+rdv.style.display = 'block';
+rdv.style.margin = '12px 0';
+
+const cb = document.createElement('input');
+cb.type = 'checkbox';
+cb.checked = r.rdvPris === true;
+cb.style.width = 'auto';
+cb.style.marginRight = '8px';
+
+async function updateAppointment(checked, modify=false) {
+  const details=checked?await askAppointment(r):{rdvDate:'',rdvTime:''};
+  if(!details){cb.checked=r.rdvPris===true;return;}
+  cb.disabled = true;
+  let changed;
+  try {
+    changed = await runTransaction(db, async transaction => {
+      const ref = doc(col, r.id);
+      const snapshot = await transaction.get(ref);
+      if (!snapshot.exists()) throw Error('Échéance introuvable');
+      const old=snapshot.data();
+      if (checked && old.rdvPris===true && !modify) return false;
+      if (modify && old.rdvPris!==true) throw Error('Rendez-vous annulé sur un autre appareil');
+      transaction.update(ref, {rdvPris: checked,...details});
+      return checked && old.rdvPris!==true;
+    });
+  } catch (err) {
+    cb.checked = r.rdvPris===true;
+    alert('Enregistrement impossible : ' + err.message);
+    cb.disabled = false;
+    return;
+  }
+  $('status').textContent = checked ? 'Date enregistrée. Confirmation au prochain passage automatique.' : 'Date annulée.';
+  cb.disabled = false;
+};
+
+cb.onchange=()=>updateAppointment(cb.checked);
+rdv.append(cb, 'Rendez-vous pris');
+if(r.rdvPris===true){const p=document.createElement('p');p.className='muted';p.textContent=r.rdvDate&&r.rdvTime?format(r.rdvDate)+' à '+r.rdvTime:'Date et heure à renseigner';const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Modifier le rendez-vous';b.onclick=()=>updateAppointment(true,true);rdv.append(p,b);}
+div.append(title,info,rdv,renewalButton(r),edit,del);
+list.append(div);
+ });
+}
+$('cancel').onclick=reset;
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(!ready)return;
+ const date=$('date').value, name=$('name').value.trim();if(!validDate(date)||!name||!$('category').value.trim())return alert('Renseignez le salarié, la formation et la date limite.');
+ const id=editing||crypto.randomUUID();$('save').disabled=true;
+try{await setDoc(doc(col,id),{name,date,category:$('category').value.trim()},{merge:true});reset();}catch(e){alert('Enregistrement impossible : '+e.message);}finally{$('save').disabled=false;}
+};
+$('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='formations-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('import').onchange=async e=>{
+ const file=e.target.files[0];if(!file||!ready)return;
+ try{
+  const raw=JSON.parse(await file.text());if(!Array.isArray(raw)||!raw.every(x=>x&&validDate(x.date)&&(!x.name||typeof x.name==='string')))throw Error('Format invalide');
+  if(!confirm('Remplacer TOUTES les échéances partagées par cette sauvegarde ?'))return;
+  if(raw.length>400)throw Error('Import limité à 400 échéances');
+  // Firestore batch limit is 500 writes; reserve capacity for existing records.
+  if(records.length+raw.length>450)throw Error('Trop de données pour un seul import');
+  const batch=writeBatch(db);records.forEach(r=>batch.delete(doc(col,r.id)));
+ raw.forEach(r=>batch.set(doc(col,crypto.randomUUID()),{name:String(r.name||'').slice(0,120),date:r.date,category:String(r.category||'Non renseignée').slice(0,120),rdvPris:r.rdvPris===true,rdvDate:r.rdvPris===true&&typeof r.rdvDate==='string'&&validDate(r.rdvDate)&&validTime(r.rdvTime)?r.rdvDate:'',rdvTime:r.rdvPris===true&&typeof r.rdvDate==='string'&&validDate(r.rdvDate)&&validTime(r.rdvTime)?r.rdvTime:''}));
+  await batch.commit();alert('Sauvegarde importée sur tous les appareils.');
+ }catch(err){alert('Import impossible : '+err.message);}finally{e.target.value='';}
+};let notificationsActive = false;
+let notificationDevice = null;
+function showNotificationState(active) {
+  notificationsActive = active;
+  $('notify').setAttribute('aria-checked', String(active));
+  $('notify-label').textContent = active ? 'Notifications activées' : 'Notifications désactivées';
+}
+async function notificationRef(token) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return doc(db, 'notifications_formations', Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join(''));
+}
+async function currentNotificationToken() {
+  const registration = await navigator.serviceWorker.ready;
+  return getToken(getMessaging(app), {vapidKey: VAPID_KEY, serviceWorkerRegistration: registration});
+}
+async function syncNotifications() {
+  $('notify').disabled = true;
+  try {
+    if (!(await isSupported())) { $('status').textContent = 'Notifications non compatibles.'; return; }
+    if (!auth.currentUser || auth.currentUser.uid !== UID_COLLECTIF) return;
+    if (Notification.permission === 'granted') {
+      const token = await currentNotificationToken();
+      if (token) {
+        notificationDevice = await notificationRef(token);
+        const snapshot = await getDoc(notificationDevice);
+        showNotificationState(snapshot.exists() && snapshot.data().actif === true && snapshot.data().uid === auth.currentUser.uid);
+      }
+    } else { showNotificationState(false); }
+  } catch(err) { $('status').textContent = 'État des notifications indisponible : ' + err.message; }
+  finally { $('notify').disabled = !auth.currentUser || auth.currentUser.uid !== UID_COLLECTIF; }
+}
+$('notify').onclick = async () => {
+  $('notify').disabled = true;
+  $('status').textContent = '';
+  try {
+    if (!auth.currentUser || auth.currentUser.uid !== UID_COLLECTIF) throw Error('Connexion requise');
+    if (notificationsActive) {
+      if (!notificationDevice) throw Error('Appareil non identifié');
+      await setDoc(notificationDevice, {actif:false}, {merge:true});
+      showNotificationState(false);
+      try { await deleteToken(getMessaging(app)); } catch(err) { $('status').textContent = 'Notifications désactivées dans Firebase ; suppression du jeton à réessayer.'; }
+      notificationDevice = null;
+    } else {
+      if (!('Notification' in window)) throw Error('Notifications indisponibles : ouvrez l’application depuis son icône.');
+      let permission = Notification.permission;
+      if (permission !== 'granted') permission = await Notification.requestPermission();
+      if (permission !== 'granted' && Notification.permission !== 'granted') throw Error('Autorisation détectée : ' + permission + ' (navigateur : ' + Notification.permission + ').');
+      if (!(await isSupported())) throw Error('Notifications Firebase non compatibles avec cet appareil.');
+      const token = await currentNotificationToken();
+      if (!token) throw Error('Inscription indisponible');
+      notificationDevice = await notificationRef(token);
+      await setDoc(notificationDevice, {token, actif:true, uid:auth.currentUser.uid}, {merge:true});
+      showNotificationState(true);
+      checkAlerts();
+    }
+  } catch(err) { $('status').textContent = 'Erreur notifications : ' + err.message; }
+  finally { $('notify').disabled = false; }
+};
+function renderReminders(){
+ const list=$('reminder-list'); list.replaceChildren();
+ const upcoming=[...records].filter(r=>dayDiff(monthBefore(r.date,6))<=0 || (r.rdvPris && dayDiff(r.rdvDate)<=7)).sort((a,b)=>a.date.localeCompare(b.date));
+ $('reminder-count').textContent=upcoming.length;
+ if(!upcoming.length){list.textContent='Aucun rappel à afficher.';return;}
+ for(const r of upcoming){
+  const days=dayDiff(r.date), item=document.createElement('div'); item.className='item';
+  const name=document.createElement('strong'); name.textContent=(r.name||'Salarié');const photo=vehiclePhoto(r);if(photo){name.classList.add('vehicle-with-photo');name.prepend(photo);}
+  const timing=document.createElement('p'); timing.className=days<=7?'late':days<=30?'soon':'muted';
+  timing.textContent=days<0?'En retard de '+(-days)+' jour(s)':days===0?'Aujourd’hui':'Dans '+days+' jour(s)';
+  const date=document.createElement('p');date.className='muted';date.textContent=('Formation : '+categoryOf(r)+' — ')+format(r.date);
+  const state=document.createElement('p');state.className='muted';state.textContent=r.rdvPris?'✓ Rendez-vous pris':'Rendez-vous à prendre';if(r.rdvPris)state.style.color='#16803d';
+  const next=document.createElement('p');next.className='muted';
+  const dates=r.rdvPris&&validDate(r.rdvDate)?[shiftDays(r.rdvDate,-7),r.rdvDate]:[6,5,4,3,2,1,0].map(n=>monthBefore(r.date,n)); const nextDate=dates.find(d=>dayDiff(d)>=0); const threshold=nextDate?dayDiff(nextDate):undefined;
+  if(nextDate)next.textContent='Prochain rappel : '+format(nextDate);
+  if(days<0){
+   item.classList.add('ct-overdue-alert');
+   const warning=document.createElement('strong');warning.textContent='⚠ ATTENTION – FORMATION DÉPASSÉE';
+   const detail=document.createElement('p');detail.textContent=r.rdvPris?'Rendez-vous pris. La formation reste à régulariser.':'Aucun rendez-vous enregistré. Veuillez prendre rendez-vous rapidement.';
+   item.append(warning,name,timing,date,state,detail);
+  }else{item.append(name,timing,date,state);if(next.textContent)item.append(next);}
+  list.append(item);
+ }
+}
+function checkAlerts(){
+ renderReminders();
+ $('alert-status').textContent='';
+ const due = records.filter(r => {
+  return r.rdvPris ? validDate(r.rdvDate)&&[7,0].includes(dayDiff(r.rdvDate)) : [6,5,4,3,2,1,0].some(n=>dayDiff(monthBefore(r.date,n))===0);
+});
+ if(!due.length)return;
+ $('alert-status').textContent='Échéances à surveiller : '+due.map(r=>((r.name||'Salarié'))+' ('+format(r.date)+')').join(', ');
+ // Notifications envoyees uniquement par Firebase.
+}
+const acces = document.createElement('dialog');
+acces.style.cssText = 'width:85%;max-width:380px;border:0;border-radius:16px;padding:24px;box-shadow:0 10px 40px #0004;';
+acces.innerHTML = `
+  <h2>Mes Formations Salariés</h2>
+  <p>Accès réservé aux collaborateurs.</p>
+  <form id="form-acces">
+    <label for="code-acces">Code d'accès collectif</label>
+    <input id="code-acces" type="password"
+      autocomplete="current-password" required>
+    <button id="bouton-acces" type="submit">
+      Accéder à l'application
+    </button>
+    <p id="erreur-acces" style="color:red;"></p>
+  </form>
+  <small>Votre connexion sera mémorisée sur cet appareil.</small>
+`;
+document.body.appendChild(acces);
+
+acces.addEventListener('cancel', e => e.preventDefault());
+
+$('form-acces').onsubmit = async e => {
+  e.preventDefault();
+  $('bouton-acces').disabled = true;
+  $('erreur-acces').textContent = '';
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    await signInWithEmailAndPassword(
+      auth, EMAIL_COLLECTIF, $('code-acces').value
+    );
+    $('code-acces').value = '';
+  } catch (err) {
+    $('erreur-acces').textContent =
+      'Connexion impossible. Vérifiez votre code.';
+  } finally {
+    $('bouton-acces').disabled = false;
+  }
+};
+
+let unsubscribe = null;
+
+onAuthStateChanged(auth, user => {
+  if (unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+
+  ready = false;
+  $('save').disabled = true;
+  $('import').disabled = true;
+  records = [];
+  render();
+
+  if (!user || user.uid !== UID_COLLECTIF) {
+    showNotificationState(false);
+    notificationDevice = null;
+    $('notify').disabled = true;
+    message('Connexion requise');
+    if (!acces.open) acces.showModal();
+    if (user) signOut(auth).catch(console.error);
+    return;
+  }
+
+  if (acces.open) acces.close();
+  syncNotifications();
+
+  unsubscribe = onSnapshot(col, snapshot => {
+    records = snapshot.docs.map(d => ({
+      ...d.data(), id: d.id
+    })).filter(x =>
+      typeof x.name === 'string' && validDate(x.date)
+    );
+
+
+    ready = true;
+    $('save').disabled = false;
+    $('import').disabled = false;
+    message('Connecté à Firebase - synchronisation active');
+    render();
+    checkAlerts();
+
+  }, err => {
+    ready = false;
+    $('save').disabled = true;
+    $('import').disabled = true;
+    records = [];
+    render();
+    message('Erreur Firebase : ' + err.message);
+  });
+});
+render();setInterval(()=>{if(!document.hidden){renderNextControl();}},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();checkAlerts();}});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', {
+    updateViaCache: 'none'
+  }).then(registration => {
+    registration.update().catch(() => {});
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        registration.update().catch(() => {});
+      }
+    });
+  }).catch(console.error);
+}
+</script></body></html>
