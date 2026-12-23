@@ -1,0 +1,38 @@
+name: Notifications formations salaries
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: notifications-formations
+  cancel-in-progress: false
+
+jobs:
+  notifications:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperation du depot
+        uses: actions/checkout@v4
+
+      - name: Connexion securisee Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: mes-controles-techniques
+          workload_identity_provider: projects/276327665680/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: notifications-automatiques@mes-controles-techniques.iam.gserviceaccount.com
+
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installation de Firebase
+        run: npm install --no-save firebase-admin
+
+      - name: Verification du programme
+        run: node --check notifications.cjs
