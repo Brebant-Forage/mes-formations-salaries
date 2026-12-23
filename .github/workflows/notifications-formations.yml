@@ -36,3 +36,7 @@ jobs:
 
       - name: Verification du programme
         run: node --check notifications.cjs
+      - name: Test de connexion Firebase
+        env:
+          TEST_NOTIFICATION: 'true'
+        run: node notifications.cjs
