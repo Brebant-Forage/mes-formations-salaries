@@ -1,7 +1,10 @@
+
 name: Notifications formations salaries
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: read
@@ -36,7 +39,8 @@ jobs:
 
       - name: Verification du programme
         run: node --check notifications.cjs
-      - name: Test de connexion Firebase
+
+      - name: Envoi des notifications formations
         env:
-          TEST_NOTIFICATION: 'true'
+          TEST_NOTIFICATION: 'false'
         run: node notifications.cjs
