@@ -1,3 +1,4 @@
+
 const {initializeApp}=require('firebase-admin/app');
 const {getFirestore}=require('firebase-admin/firestore');
 const {getMessaging}=require('firebase-admin/messaging');
@@ -17,7 +18,11 @@ function month(s,n){
  return t.toISOString().slice(0,10);
 }
 
-const valid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s));
+const valid=s=>typeof s==='string'&&
+ /^\d{4}-\d{2}-\d{2}$/.test(s)&&
+ Number.isFinite(Date.parse(s))&&
+ new Date(s).toISOString().slice(0,10)===s;
+
 const fr=s=>s.split('-').reverse().join('/');
 
 async function main(){
@@ -78,7 +83,9 @@ async function main(){
   }
 
   for(const device of devices){
+
    try{
+
     const result=await messaging.send({
      token:device.data().token,
      webpush:{headers:{TTL:'3600'}},
@@ -92,8 +99,10 @@ async function main(){
     console.log('Notification de test acceptee par Firebase :',result);
 
    }catch(e){
+
     console.error('Erreur envoi notification :',e.code,e.message);
     process.exitCode=1;
+
    }
   }
 
@@ -105,6 +114,14 @@ async function main(){
  if(devices.length===0)return;
 
  const formations=await db.collection('formations_salaries').get();
+
+ console.log('Formations a verifier :',formations.size);
+
+ let sent=0;
+ let duplicates=0;
+ let caughtUp=0;
+
+ const disabledDevices=new Set();
 
  for(const doc of formations.docs){
 
@@ -118,6 +135,7 @@ async function main(){
    const name=r.name+' — '+r.category;
    const time=r.rdvTime||'';
    const appointment=booked?r.rdvDate+' '+time:'';
+
    const appointmentText=booked
     ?fr(r.rdvDate)+(time?' à '+time:'')
     :'';
@@ -130,11 +148,13 @@ async function main(){
     :(old.version||0)+1;
 
    if(old.appointment!==appointment||old.date!==r.date){
+
     await state.set({
      appointment,
      date:r.date,
      version
     },{merge:true});
+
    }
 
    const events=[];
@@ -143,117 +163,159 @@ async function main(){
 
    if(booked){
 
-    // Confirmation de prise ou modification du RDV
+    // CONFIRMATION DU RENDEZ-VOUS
 
     if(r.rdvDate>=today){
+
      events.push([
       'confirmation-'+version,
       '📅 Formation programmée : '+name,
-      'Rendez-vous le '+appointmentText+'.'
+      'Rendez-vous le '+appointmentText+'.',
+      today
      ]);
+
     }
 
-    // Rappel 7 jours avant le rendez-vous
+    // RAPPEL 7 JOURS AVANT LE RENDEZ-VOUS
+    // AVEC RATTRAPAGE
 
-    if(hour>=10&&today===day(r.rdvDate,-7)){
+    const reminderDate=day(r.rdvDate,-7);
+
+    if(
+     today<r.rdvDate&&
+     (
+      today>reminderDate||
+      (today===reminderDate&&hour>=10)
+     )
+    ){
+
+     const remaining=Math.round(
+      (Date.parse(r.rdvDate)-Date.parse(today))/86400000
+     );
+
      events.push([
-      'rdv-7j-'+version+'-'+today,
-      '🔔 Rappel formation dans 7 jours : '+name,
-      'Rendez-vous le '+appointmentText+'.'
+      'rdv-7j-'+version+'-'+reminderDate,
+      '🔔 Rappel formation dans '+remaining+' jour'+(remaining>1?'s':'')+' : '+name,
+      'Rendez-vous le '+appointmentText+'.',
+      reminderDate
      ]);
+
     }
 
-    // Rappel le jour du rendez-vous
+    // RAPPEL LE JOUR DU RENDEZ-VOUS
 
     if(hour>=10&&today===r.rdvDate){
+
      events.push([
       'rdv-jour-j-'+version+'-'+today,
       '📅 Formation aujourd’hui : '+name,
-      'Rendez-vous le '+appointmentText+'.'
+      'Rendez-vous le '+appointmentText+'.',
+      today
      ]);
+
     }
 
-    // Aucun rappel d'echeance si un RDV existe
+    // AUCUN RAPPEL D'ECHEANCE SI UN RDV EXISTE
 
    }else{
 
     // FORMATION SANS RENDEZ-VOUS
 
-    if(hour>=10){
+    if(r.date>=today){
 
-     let reminder=null;
+     const reminders=[];
 
-     // Rappels mensuels : 6, 5, 4, 3, 2 et 1 mois
+     // RAPPELS MENSUELS
 
      for(let n=6;n>=1;n--){
-      if(month(r.date,n)===today){
-       reminder=[
-        'echeance-'+r.date+'-'+today,
-        '📋 Formation à programmer : '+name,
-        'Échéance dans '+n+' mois, le '+fr(r.date)+'.'
-       ];
-      }
+
+      const planned=month(r.date,n);
+
+      reminders.push([
+       'echeance-'+r.date+'-'+planned,
+       '📋 Formation à programmer : '+name,
+       'Échéance le '+fr(r.date)+'. Veuillez programmer la formation.',
+       planned
+      ]);
+
      }
 
-     // Rappels hebdomadaires : 3, 2 et 1 semaines
+     // RAPPELS HEBDOMADAIRES
 
      for(let n=3;n>=1;n--){
-      if(day(r.date,-7*n)===today){
-       reminder=[
-        'echeance-'+r.date+'-'+today,
-        '⚠️ Formation à programmer : '+name,
-        'Échéance dans '+n+' semaine'+(n>1?'s':'')+', le '+fr(r.date)+'.'
-       ];
-      }
-     }
 
-     // Jour J de l'echeance
+      const planned=day(r.date,-7*n);
 
-     if(today===r.date){
-      reminder=[
-       'echeance-'+r.date+'-'+today,
-       '⚠️ Formation à renouveler aujourd’hui : '+name,
-       'Date limite aujourd’hui. Veuillez programmer la formation.'
-      ];
-     }
-
-     if(reminder)events.push(reminder);
-
-     // Formation depassee sans rendez-vous
-     // Rappel du matin
-
-     if(r.date<today&&hour<16){
-      events.push([
-       'retard-'+today+'-10-'+r.date,
-       '🚨 ATTENTION – Formation dépassée : '+name,
-       'Date limite : '+fr(r.date)+'. Veuillez programmer la formation.'
+      reminders.push([
+       'echeance-'+r.date+'-'+planned,
+       '⚠️ Formation à programmer : '+name,
+       'Échéance le '+fr(r.date)+'. Veuillez programmer la formation.',
+       planned
       ]);
+
      }
 
-     // Rappel de l'apres-midi
+     // JOUR J DE L'ECHEANCE
 
-     if(r.date<today&&hour>=16){
-      events.push([
-       'retard-'+today+'-16-'+r.date,
-       '🚨 ATTENTION – Formation dépassée : '+name,
-       'Date limite : '+fr(r.date)+'. Veuillez programmer la formation.'
-      ]);
+     reminders.push([
+      'echeance-'+r.date+'-'+r.date,
+      '⚠️ Formation à renouveler aujourd’hui : '+name,
+      'Date limite aujourd’hui. Veuillez programmer la formation.',
+      r.date
+     ]);
+
+     // SELECTION DU DERNIER RAPPEL PERTINENT
+
+     const eligible=reminders.filter(event=>
+      event[3]<today||
+      (event[3]===today&&hour>=10)
+     );
+
+     eligible.sort((a,b)=>b[3].localeCompare(a[3]));
+
+     if(eligible.length>0){
+
+      events.push(eligible[0]);
+
      }
+
+    }
+
+    // FORMATION DEPASSEE SANS RENDEZ-VOUS
+    // MAXIMUM DEUX RAPPELS PAR JOUR
+
+    if(r.date<today&&hour>=10){
+
+     const slot=hour>=16?'16':'10';
+
+     events.push([
+      'retard-'+today+'-'+slot+'-'+r.date,
+      '🚨 ATTENTION – Formation dépassée : '+name,
+      'Date limite : '+fr(r.date)+'. Veuillez programmer la formation.',
+      today
+     ]);
 
     }
    }
 
    // ENVOI ET PROTECTION CONTRE LES DOUBLONS
 
-   for(const [key,title,body] of events){
+   for(const [key,title,body,planned] of events){
 
     for(const device of devices){
 
+     if(disabledDevices.has(device.id))continue;
+
      const marker=state.collection('envois').doc(key+'-'+device.id);
 
-     if((await marker.get()).exists)continue;
+     if((await marker.get()).exists){
 
-     // Verification des donnees avant envoi
+      duplicates++;
+      continue;
+
+     }
+
+     // VERIFICATION DES DONNEES AVANT ENVOI
 
      const fresh=(await doc.ref.get()).data();
 
@@ -266,10 +328,21 @@ async function main(){
       'category'
      ].some(k=>fresh[k]!==r[k]))break;
 
+     // VERIFICATION DE L'APPAREIL
+
+     const activeDevice=(await device.ref.get()).data();
+
+     if(
+      !activeDevice||
+      activeDevice.actif!==true||
+      activeDevice.uid!==uid||
+      activeDevice.token!==device.data().token
+     )continue;
+
      try{
 
       await messaging.send({
-       token:device.data().token,
+       token:activeDevice.token,
        webpush:{headers:{TTL:'3600'}},
        data:{
         title,
@@ -278,9 +351,28 @@ async function main(){
        }
       });
 
-      await marker.set({sentAt:new Date()});
+      await marker.set({
+       sentAt:new Date(),
+       plannedDate:planned
+      });
 
-      console.log('Notification envoyee :',title);
+      sent++;
+
+      if(planned<today){
+
+       caughtUp++;
+
+       console.log(
+        'Rappel rattrape :',
+        planned,
+        title
+       );
+
+      }else{
+
+       console.log('Notification envoyee :',title);
+
+      }
 
      }catch(e){
 
@@ -290,6 +382,8 @@ async function main(){
       ].includes(e.code)){
 
        await device.ref.update({actif:false});
+
+       disabledDevices.add(device.id);
 
       }else{
 
@@ -308,11 +402,19 @@ async function main(){
   }
  }
 
+ // BILAN DE L'EXECUTION
+
+ console.log('--------------------------------');
+ console.log('Notifications envoyees :',sent);
+ console.log('Rappels rattrapes :',caughtUp);
+ console.log('Doublons evites :',duplicates);
  console.log('Verification des formations terminee.');
 
 }
 
 main().catch(e=>{
+
  console.error(e.message);
  process.exitCode=1;
+
 });
