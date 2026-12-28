@@ -1,4 +1,3 @@
-
 const {initializeApp}=require('firebase-admin/app');
 const {getFirestore}=require('firebase-admin/firestore');
 const {getMessaging}=require('firebase-admin/messaging');
@@ -25,20 +24,42 @@ async function main(){
 
  const now=new Date();
 
- const today=new Intl.DateTimeFormat('fr-CA',{
+ // CALCUL DE LA DATE ET DE L'HEURE FRANCAISES
+
+ const parts=new Intl.DateTimeFormat('fr-FR',{
   timeZone:'Europe/Paris',
   year:'numeric',
   month:'2-digit',
-  day:'2-digit'
- }).format(now);
-
- const hour=Number(new Intl.DateTimeFormat('fr-FR',{
-  timeZone:'Europe/Paris',
+  day:'2-digit',
   hour:'2-digit',
+  minute:'2-digit',
   hourCycle:'h23'
- }).format(now));
+ }).formatToParts(now);
 
- console.log('Date locale :',today,'Heure :',hour);
+ const part=type=>parts.find(p=>p.type===type)?.value;
+
+ const today=part('year')+'-'+part('month')+'-'+part('day');
+ const hour=Number(part('hour'));
+ const minute=Number(part('minute'));
+
+ if(
+  !valid(today)||
+  !Number.isInteger(hour)||
+  hour<0||
+  hour>23||
+  !Number.isInteger(minute)||
+  minute<0||
+  minute>59
+ ){
+  throw new Error('Impossible de calculer la date ou l heure francaise.');
+ }
+
+ console.log(
+  'Date locale :',
+  today,
+  'Heure :',
+  String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')
+ );
 
  const devices=(await db.collection('notifications_formations').get()).docs.filter(d=>
   d.data().actif===true&&
