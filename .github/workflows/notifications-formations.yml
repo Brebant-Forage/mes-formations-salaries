@@ -3,7 +3,7 @@ name: Notifications formations salaries
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5,20,35,50 * * * *'
+    - cron: '2-57/5 * * * *'
 
 permissions:
   contents: read
